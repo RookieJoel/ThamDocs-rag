@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chunker design</title>
+<style>
+:root{--paper:#f6f3ea;--card:#fffdf7;--ink:#22302f;--soft:#5d6a67;--line:#c9c4b4;--old:#dfe6e1;--text:#e8a33d;--text-bg:#fdf0d8;--table:#2f7f86;--table-bg:#dceff0;--fig:#a4506a;--fig-bg:#f6e1e7;--mono:ui-monospace,"SF Mono",Menlo,monospace;--serif:"Iowan Old Style",Palatino,Georgia,serif;--sans:"Avenir Next",Avenir,"Helvetica Neue",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 var(--sans)}
+main{max-width:1080px;margin:0 auto;padding:56px 24px 80px}
+h1{font:600 clamp(2.2rem,5vw,3.6rem)/1.05 var(--serif);margin:0 0 14px}h2{font:600 1.75rem/1.2 var(--serif);margin:72px 0 6px}
+p{margin:0 0 18px;max-width:64ch;color:var(--soft)}code{font-family:var(--mono);font-size:.88em}
+.box{padding:12px 15px;border-radius:7px;background:var(--old)}.box small{display:block;font-size:.84rem;line-height:1.35;color:var(--soft)}
+.t{background:var(--text-bg);box-shadow:inset 0 0 0 2px var(--text)}.b{background:var(--table-bg);box-shadow:inset 0 0 0 2px var(--table)}.f{background:var(--fig-bg);box-shadow:inset 0 0 0 2px var(--fig)}.w{background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.arr{color:var(--soft);font-size:1.3rem;text-align:center}
+.row{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}
+.lanes{display:grid;gap:10px}
+.lane{display:grid;grid-template-columns:150px minmax(0,1fr) 120px;gap:14px;align-items:stretch;padding:16px 0;border-top:1px solid var(--line)}
+.lane .steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.lane .steps .box{padding:9px 12px;font-size:.92rem}
+.count{font:600 1.7rem/1 var(--serif);align-self:center;text-align:right}.count small{display:block;font:400 .82rem/1.3 var(--sans);color:var(--soft)}
+.ex{margin-top:26px}.ex h3{margin:0 0 8px;font-size:1.05rem}
+.bar{display:flex;gap:3px;height:46px}.bar i{display:grid;place-items:center;font:.8rem var(--mono);background:var(--old);border-radius:4px;min-width:0;overflow:hidden}
+.bar i.o{background:repeating-linear-gradient(45deg,var(--text),var(--text) 4px,var(--text-bg) 4px,var(--text-bg) 8px)}
+.chunk{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center;margin-top:10px}.chunk .bar i{background:var(--text-bg);box-shadow:inset 0 0 0 1px var(--text)}.chunk .bar i.o{background:repeating-linear-gradient(45deg,var(--text),var(--text) 4px,var(--text-bg) 4px,var(--text-bg) 8px)}
+.chunk small{color:var(--soft);display:block}
+table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{text-align:left;vertical-align:top;padding:11px 18px 11px 0;border-bottom:1px solid var(--line)}th{font-weight:600}td:first-child{font-weight:600}
+@media(max-width:760px){.row,.lane,.chunk{grid-template-columns:minmax(0,1fr)}.row>.arr{transform:rotate(90deg);justify-self:start}.count{text-align:left}td,th{padding-right:10px;font-size:.86rem}}
+</style></head><body><main>
+<h1>Chunker design</h1>
+<p>Built in <code>chunking_pipeline/</code>. The counts come from the 6 PDFs at 400 words with 50 of overlap.</p>
+
+<section><h2>Where it fits</h2>
+<p>It reads stored elements and writes chunks to the same database. It never opens a PDF.</p>
+<div class="row"><div class="box"><b>elements</b><small>2,203 pieces from pages that passed the checks</small></div><div class="arr">→</div><div class="box t"><b>chunker</b><small>LangChain cuts, our rules do the rest. No AI model</small></div><div class="arr">→</div><div class="box w"><b>chunks</b><small>571 rows in SQLite</small></div></div></section>
+
+<section><h2>First, label every element</h2>
+<p>One pass in reading order works out where each element belongs.</p>
+<div class="row"><div class="box"><b>Heading</b><small>3.1 Experimental Setup</small></div><div class="arr">→</div><div class="box w"><b>Heading path</b><small>3 How Well Can Language Models... &gt; 3.1 Experimental Setup</small></div><div class="arr">→</div><div class="box w"><b>Part</b><small>main, references or appendix</small></div></div></section>
+
+<section><h2>Then each kind takes its own path</h2>
+<p>Text is joined and split. Tables and figures are never cut.</p>
+<div class="lane"><div class="box t"><b>Text</b><small>1,971 pieces</small></div><div class="steps"><div class="box w">group by section</div><span class="arr">→</span><div class="box w">join broken paragraphs</div><span class="arr">→</span><div class="box w">LangChain cuts at up to 350 words</div><span class="arr">→</span><div class="box w">add up to 50 words of the last sentences</div></div><div class="count">463<small>chunks</small></div></div>
+<div class="lane"><div class="box b"><b>Tables</b><small>29</small></div><div class="steps"><div class="box w">caption + grid</div><span class="arr">→</span><div class="box w">warn if over 400 words</div></div><div class="count">29<small>chunks</small></div></div>
+<div class="lane"><div class="box f"><b>Figures</b><small>203</small></div><div class="steps"><div class="box w">skip 124 icons and logos</div><span class="arr">→</span><div class="box w">find a loose caption</div><span class="arr">→</span><div class="box w">caption + picture path</div></div><div class="count">79<small>chunks</small></div></div>
+</section>
+
+<section><h2>A real section going through</h2>
+<p>The introduction of "Lost in the Middle". Each block is a paragraph, and the number is its word count.</p>
+<div class="ex"><h3>13 paragraphs, 1,142 words. One was stored in two pieces and is joined first.</h3><div class="bar"><i style="flex:139">139</i><i style="flex:10"></i><i style="flex:117">117</i><i style="flex:98">98</i><i style="flex:110">110</i><i style="flex:149">149</i><i style="flex:144">144</i><i style="flex:36">36</i><i style="flex:45">45</i><i style="flex:29">29</i><i style="flex:25">25</i><i style="flex:150">150</i><i style="flex:90">90</i></div></div>
+<div class="ex"><h3>4 chunks. The striped block repeats the end of the chunk before. The first two cuts have none, because the last sentence there is over 50 words.</h3>
+<div class="chunk"><div><b>Chunk 1</b><small>266 words</small></div><div class="bar"><i style="flex:139">139</i><i style="flex:10"></i><i style="flex:117">117</i><span style="flex:134"></span></div></div>
+<div class="chunk"><div><b>Chunk 2</b><small>208 words</small></div><div class="bar"><i style="flex:98">98</i><i style="flex:110">110</i><span style="flex:192"></span></div></div>
+<div class="chunk"><div><b>Chunk 3</b><small>329 words</small></div><div class="bar"><i style="flex:149">149</i><i style="flex:144">144</i><i style="flex:36">36</i><span style="flex:71"></span></div></div>
+<div class="chunk"><div><b>Chunk 4</b><small>375 words</small></div><div class="bar"><i class="o" style="flex:36"></i><i style="flex:45">45</i><i style="flex:29">29</i><i style="flex:25">25</i><i style="flex:150">150</i><i style="flex:90">90</i><span style="flex:25"></span></div></div>
+</div></section>
+
+<section><h2>Running it again is safe</h2>
+<p>Each chunk's ID is made from its own content and settings, so unchanged chunks keep the same ID.</p>
+<table><tr><th>New result</th><th>What happens</th></tr><tr><td>Same chunk</td><td>Left alone, so its embedding is kept</td></tr><tr><td>New chunk</td><td>Added</td></tr><tr><td>Chunk no longer produced</td><td>Deleted, together with its embedding</td></tr><tr><td>Crash halfway</td><td>Each document is saved all at once, so it is either fully updated or untouched</td></tr></table></section>
+</main></body></html>
