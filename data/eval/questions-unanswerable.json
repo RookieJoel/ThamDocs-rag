@@ -1,0 +1,72 @@
+[
+ {
+  "id": "n01",
+  "type": "near",
+  "question": "How accurate is GPT-5 on multi-document question answering when the answer is in the middle?",
+  "why_unanswerable": "The lost-in-the-middle paper tests older models such as GPT-3.5-Turbo and GPT-4.",
+  "verified": true
+ },
+ {
+  "id": "n02",
+  "type": "near",
+  "question": "Does the lost-in-the-middle effect also happen with documents written in Thai?",
+  "why_unanswerable": "The paper reports nothing on Thai or any other non-English language.",
+  "verified": true
+ },
+ {
+  "id": "n03",
+  "type": "near",
+  "question": "How much memory does AgentSpec use while it is running?",
+  "why_unanswerable": "The paper reports time overhead, not memory use.",
+  "verified": true
+ },
+ {
+  "id": "n04",
+  "type": "near",
+  "question": "How did people rate CaMeL in a user study?",
+  "why_unanswerable": "The paper has no user study.",
+  "verified": true
+ },
+ {
+  "id": "n05",
+  "type": "near",
+  "question": "How many GPU hours did it take to train the model in RSI-Galaxy?",
+  "why_unanswerable": "The paper gives no GPU or training time figures.",
+  "verified": true
+ },
+ {
+  "id": "n06",
+  "type": "near",
+  "question": "How well does MO-GEPA do on the HumanEval coding benchmark?",
+  "why_unanswerable": "The paper does not test on HumanEval.",
+  "verified": true
+ },
+ {
+  "id": "n07",
+  "type": "near",
+  "question": "What is the worst-case stretch factor of Delaunay triangulations in three dimensions?",
+  "why_unanswerable": "The paper only covers the plane.",
+  "verified": true
+ },
+ {
+  "id": "n08",
+  "type": "unrelated",
+  "question": "What is the refund policy for annual subscriptions?",
+  "why_unanswerable": "Not a topic of any of the papers.",
+  "verified": true
+ },
+ {
+  "id": "n09",
+  "type": "unrelated",
+  "question": "How does photosynthesis turn light into energy?",
+  "why_unanswerable": "Not a topic of any of the papers.",
+  "verified": true
+ },
+ {
+  "id": "n10",
+  "type": "unrelated",
+  "question": "What is the capital of Australia?",
+  "why_unanswerable": "Not a topic of any of the papers.",
+  "verified": true
+ }
+]

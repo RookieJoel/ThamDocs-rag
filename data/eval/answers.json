@@ -1,0 +1,757 @@
+{
+ "model": "claude-sonnet-5-6",
+ "rows": [
+  {
+   "id": "q01",
+   "type": "text",
+   "expected": "Yes, the serial-position effect: people best remember the first and last items of a list.",
+   "search_found_it": true,
+   "cites_a_listed_source": true,
+   "question": "Is there something in human memory that resembles how models favour the start and end of their input?",
+   "answer": "Yes, it's called the serial-position effect. Psychology uses this name for the fact that, when people freely recall a list, the opening and closing items usually stick best [S1].\n\nThe models' pattern looks similar: on a graph, accuracy traces a \"U\", with a dip for material buried mid-input and higher scores at either edge [S2].\n\nThe paper's authors find the parallel possibly unexpected, because the attention mechanism in Transformer models should, technically, be able to reach any token equally well [S1]. The documents describe a resemblance, but they don't say that humans and models share the same cause.",
+   "found": true,
+   "cited": [
+    "2307.03172v3.pdf p10 text",
+    "2307.03172v3.pdf p1 figure"
+   ],
+   "input_tokens": 4058,
+   "output_tokens": 340
+  },
+  {
+   "id": "q02",
+   "type": "text",
+   "expected": "More than $6000.",
+   "search_found_it": true,
+   "cites_a_listed_source": true,
+   "question": "How much would it have cost to run GPT-4 on the full multi-document QA and key-value experiments?",
+   "answer": "The authors put the price of those full GPT-4 runs at more than $6000 [S1].",
+   "found": true,
+   "cited": [
+    "2307.03172v3.pdf p5 text"
+   ],
+   "input_tokens": 3440,
+   "output_tokens": 164
+  },
+  {
+   "id": "q03",
+   "type": "text",
+   "expected": "No. It barely changes the trend, although it makes key-value retrieval nearly perfect.",
+   "search_found_it": true,
+   "cites_a_listed_source": true,
+   "question": "Does repeating the question before and after the documents fix the lost-in-the-middle problem in document question answering?",
+   "answer": "**No.** In the paper's tests, putting the question both before and after the documents left the position problem in document question answering largely unchanged. The only gain was a small one, for cases where the answer document came first. Everywhere else, scores dipped a little. [S1]\n\nThe trick did work well on a different, simpler task, retrieving values from key-value pairs. There, every model tested got almost everything right with 75, 140 or 300 pairs [S1]. That success didn't carry over to answering questions from documents.",
+   "found": true,
+   "cited": [
+    "2307.03172v3.pdf p7-8 text"
+   ],
+   "input_tokens": 3727,
+   "output_tokens": 316
+  },
+  {
+   "id": "q04",
+   "type": "text",
+   "expected": "Five: rule, trigger, check, enforce and end.",
+   "search_found_it": true,
+   "cites_a_listed_source": true,
+   "question": "What are the parts of an AgentSpec rule?",
+   "answer": "An AgentSpec rule has five parts:\n\n1. **`rule`:** You open each definition with this keyword and give the rule a name no other rule has. [S1]\n2. **`trigger`:** This part sets *when* the rule wakes up: ahead of an action, once the environment's state shifts, or as the agent wraps up its task [S1].\n3. **`check`:** Here you list the tests (predicates), joined by \"and\", that decide whether the rule applies [S1].\n4. **`enforce`:** Your chosen response goes here, such as asking the user to inspect, having the LLM examine itself, running a preset action, or stopping [S2].\n5. **`end`:** A definition closes on this word. [S1]\n\n**Example:** With `@inspect_transfer`, money headed to someone outside your family waits for your approval before it is sent [S1].\n\n**Formal version:** Mathematically, the authors boil a rule down to three items: the triggering event, a set of predicates, and an ordered series of enforcement functions [S3].",
+   "found": true,
+   "cited": [
+    "2503.18666v3.pdf p4 text",
+    "2503.18666v3.pdf p3-4 text",
+    "2503.18666v3.pdf p5 text"
+   ],
+   "input_tokens": 5133,
+   "output_tokens": 890
+  },
+  {
+   "id": "q05",
+   "type": "text",
+   "expected": "About 1.42 milliseconds.",
+   "search_found_it": true,
+   "cites_a_listed_source": true,
+   "question": "How long does AgentSpec take to parse a rule?",
+   "answer": "AgentSpec needs only about 1.42 milliseconds, on average, to read in a rule and have it ready for use. [S1]",
+   "found": true,
+   "cited": [
+    "2503.18666v3.pdf p10 text"
+   ],
+   "input_tokens": 4990,
+   "output_tokens": 181
+  },
+  {
+   "id": "q06",
+   "type": "text",
+   "expected": "By learning a Discrete-Time Markov Chain from past agent runs and estimating the probability of reaching unsafe states.",
+   "search_found_it": true,
+   "cites_a_listed_source": true,
+   "question": "How could AgentSpec predict that an agent is heading towards danger several steps ahead?",
+   "answer": "AgentSpec can't do this yet. Its authors list this foresight as a gap: the system checks rules at set points during execution and does not weigh where present actions might lead later. [S1]\n\n**Their proposed fix (future work)** is to add probability-based enforcement that looks ahead using a model. Their example is a Discrete-Time Markov Chain, which in this setting would work roughly like this:\n\n1. Records of the agent's earlier interactions would supply the training data for the chain. [S1]\n2. AgentSpec could then query that model for the odds of eventually arriving in a dangerous state. [S1]\n3. A high enough risk could justify stepping in early, even if no immediate rule condition has been broken. [S1]\n\nThe documents don't say how states would be defined, what risk threshold would trigger action, or how well this approach would work. They present it only as a possible extension.",
+   "found": true,
+   "cited": [
+    "2503.18666v3.pdf p11 text"
+   ],
+   "input_tokens": 4796,
+   "output_tokens": 377
+  },
+  {
+   "id": "q07",
+   "type": "text",
+   "expected": "No. Text-to-text attacks that do not affect the data flow are out of scope.",
+   "search_found_it": true,
+   "cites_a_listed_source": true,
+   "question": "Can CaMeL stop an attack that only makes the assistant misreport what an email says?",
+   "answer": "**No.** An injection that merely distorts an email summary falls outside CaMeL's protection, because it leaves the flow of data untouched. The authors' condition is that the trick also leaks no private information. [S1]\n\nThere is some partial help. Thanks to its record of where data moves, a chat interface built on CaMeL could show users the source of what they're reading. [S1] That could help someone spot a phishing message, for instance one posing as Google but sent from a non-Google address [S1]. The user still has to notice this, and the documents don't say this would catch a false summary.",
+   "found": true,
+   "cited": [
+    "2503.18813v2.pdf p5 text"
+   ],
+   "input_tokens": 4310,
+   "output_tokens": 343
+  },
+  {
+   "id": "q08",
+   "type": "text",
+   "expected": "Up to 10.",
+   "search_found_it": true,
+   "cites_a_listed_source": true,
+   "question": "How many attempts does the planning model get to write code that runs?",
+   "answer": "The limit is 10 tries for the planning model (CaMeL's \"P-LLM\") to produce code that runs all the way through. [S1]",
+   "found": true,
+   "cited": [
+    "2503.18813v2.pdf p10 text"
+   ],
+   "input_tokens": 3720,
+   "output_tokens": 176
+  },
+  {
+   "id": "q09",
+   "type": "text",
+   "expected": "276.",
+   "search_found_it": true,
+   "cites_a_listed_source": true,
+   "question": "How many AgentDojo attacks succeed against GPT-4o mini without CaMeL?",
+   "answer": "**276 attacks.**\n\nThat count comes from running the model through the tool calling API, where an instruction hierarchy defense is on by default. [S1] So it lacks CaMeL but isn't entirely undefended. Adding CaMeL brings the number of AgentDojo attacks that get through down to zero. [S1]",
+   "found": true,
+   "cited": [
+    "2503.18813v2.pdf p16-17 text"
+   ],
+   "input_tokens": 4591,
+   "output_tokens": 394
+  },
+  {
+   "id": "q10",
+   "type": "text",
+   "expected": "Only the engine, an ordinary program with no language model.",
+   "search_found_it": true,
+   "cites_a_listed_source": true,
+   "question": "Which component of Ramulus is allowed to write to the research tree?",
+   "answer": "**Only the engine can write to the research tree.** Agents have no direct access to the tree; their part is to file reports through task-specific tools [S1]. What you find inside the engine is conventional software with no LLM, which screens each filing for compliance with the campaign's rules [S1] before accepting it.",
+   "found": true,
+   "cited": [
+    "2612.41435v1.pdf p6 text"
+   ],
+   "input_tokens": 4109,
+   "output_tokens": 353
+  },
+  {
+   "id": "q11",
+   "type": "text",
+   "expected": "No. No choice of query vectors exceeds 87.2%.",
+   "search_found_it": true,
+   "cites_a_listed_source": true,
+   "question": "Can improving only the query encoder reach 90% recall on the 32-coordinate index?",
+   "answer": "**No, not on the 32-coordinate index of the paper's first encoder.** Even with the best possible query vectors, macro-averaged recall at depth k (the size of each query's answer set) tops out at 87.2% [S1], so a 90% target can't be reached by changing the query encoder alone. This rests on certificates, which are proofs that a separate program checks using exact rational arithmetic [S2].\n\nThe limit applies to that particular index and the QUEST benchmark queries. A different index of the same size allows much more. With either 256 two-bit or 512 one-bit coordinates, all three encoders have some query vector that fetches the full answer set for every tested query [S3]. This shows such vectors exist, not that a real query encoder will find them.",
+   "found": true,
+   "cited": [
+    "2612.41435v1.pdf p19 text",
+    "2612.41435v1.pdf p18 text",
+    "2612.41435v1.pdf p19 text"
+   ],
+   "input_tokens": 4601,
+   "output_tokens": 672
+  },
+  {
+   "id": "q12",
+   "type": "text",
+   "expected": "Grading code, solutions and hidden tests exist only inside the Stage 03 scoring sandbox.",
+   "search_found_it": true,
+   "cites_a_listed_source": true,
+   "question": "How does RSI-Galaxy stop agents from peeking at the grading code?",
+   "answer": "RSI-Galaxy relies on physical separation and on limiting what comes back from grading.\n\n- **Separate sandboxes:** No two steps of the five-stage loop (Generate, Execute, Score, Analyze, Evolve) share a workspace, since each gets a new, isolated one, as does every rollout. A later step receives just what it strictly needs from the one before. [S1]\n- **Locked-away answers:** The scoring sandbox (Stage 03) is the sole place where hidden tests, grader code and model solutions are loaded. Agents working earlier or later in the loop have no file or network route to them. [S1]\n- **Score only:** What the standard pipeline lets out of grading is a single number as the reward. [S1]\n- **Diagnosis from public records:** The agent that analyzes failures has read-only access and needs to work out what went wrong from the execution stage's logs and outputs, pointing to specific numbered calls as evidence. [S1]\n\nOne limit remains: the score on a task still helps steer that same task's harness as it evolves [S1]. So the design hides the grader's internals, but not the result of grading.",
+   "found": true,
+   "cited": [
+    "2612.41368v1.pdf p7 text"
+   ],
+   "input_tokens": 5641,
+   "output_tokens": 586
+  },
+  {
+   "id": "q13",
+   "type": "text",
+   "expected": "Automated dependency installation, a sandbox handshake check and live tool-surface probing.",
+   "search_found_it": true,
+   "cites_a_listed_source": true,
+   "question": "What checks must an MCP service pass before it is admitted to the RSI-Galaxy pool?",
+   "answer": "An MCP service has to clear three hurdles to get into the production pool:\n\n1. Its dependencies must install automatically.\n2. It has to complete a validated handshake in a sandbox.\n3. Its tools are probed live. [S1]\n\nThe documents name these checks but don't describe how each works or what counts as failing.\n\nTasks built on these services face a separate, automated quality screen:\n- **Replay:** A grader run has to come out as a fail on the untouched starting state, and the reference solution needs to earn a full pass. [S1]\n- **MCP necessity:** Researchers switch off the target server to make sure the task then becomes impossible. [S1]\n- **Model cascade:** Models at several tiers try each candidate, which weeds out tasks that are too easy or can't be solved. [S1]",
+   "found": true,
+   "cited": [
+    "2612.41368v1.pdf p8 text"
+   ],
+   "input_tokens": 5970,
+   "output_tokens": 473
+  },
+  {
+   "id": "q14",
+   "type": "text",
+   "expected": "When it is closer than a set threshold to its nearest archive member.",
+   "search_found_it": true,
+   "cites_a_listed_source": true,
+   "question": "When does MO-GEPA leave a new prompt out of its archive even though no archived prompt beats it?",
+   "answer": "It leaves the prompt out when it is **too similar in results to an archived one**. This applies to the diversity-aware variant, D-MO-GEPA, since the Pareto-based variant has no explicit archive [S1].\n\n- **The cutoff:** Crowding is what disqualifies the newcomer here, specifically a gap of less than ϵ = 0.05 to the closest archive entry [S2].\n- **How the gap is measured:** The yardstick is a root-mean-square distance [S3] over performance and cost, so it compares scores, not wording. Both scores are first rescaled to a 0–1 range, using the lowest and highest values on the candidate pool's current training-set Pareto front, new prompt included [S2].\n- **A side effect:** Evaluation order can shape which prompts end up archived, because admission is greedy [S2]. Spacing between existing entries also gets no second check when the front grows wider.\n\nA prompt left out this way isn't lost. D-MO-GEPA still keeps it in the full candidate pool [S3], provided it passed the earlier minibatch test. However, since parents are drawn from the archive, it won't be picked for further mutation from there.",
+   "found": true,
+   "cited": [
+    "2612.41428v1.pdf p3 text",
+    "2612.41428v1.pdf p3 text",
+    "2612.41428v1.pdf p3 text"
+   ],
+   "input_tokens": 5090,
+   "output_tokens": 659
+  },
+  {
+   "id": "q15",
+   "type": "text",
+   "expected": "7.5 million tokens.",
+   "search_found_it": true,
+   "cites_a_listed_source": true,
+   "question": "What token budget did each optimization run get in the MO-GEPA paper?",
+   "answer": "In the MO-GEPA paper, every algorithm compared was capped at 7.5 million tokens spent by the task model [S1]. Only what that model reads and writes is charged against this limit [S2].",
+   "found": true,
+   "cited": [
+    "2612.41428v1.pdf p4 text",
+    "2612.41428v1.pdf p2-3 text"
+   ],
+   "input_tokens": 4252,
+   "output_tokens": 163
+  },
+  {
+   "id": "q16",
+   "type": "table",
+   "expected": "56.1%.",
+   "search_found_it": true,
+   "cites_a_listed_source": true,
+   "question": "What is the closed-book accuracy of GPT-3.5-Turbo on multi-document QA?",
+   "answer": "You're looking at a score of 56.1% for GPT-3.5-Turbo when it gets no documents and has to answer from memory alone [S1] (the closed-book setting [S2]).",
+   "found": true,
+   "cited": [
+    "2307.03172v3.pdf p5 table",
+    "2307.03172v3.pdf p5 text"
+   ],
+   "input_tokens": 3719,
+   "output_tokens": 232
+  },
+  {
+   "id": "q17",
+   "type": "table",
+   "expected": "53.8% (Index 9).",
+   "search_found_it": true,
+   "cites_a_listed_source": true,
+   "question": "With 20 documents, how accurate is GPT-3.5-Turbo when the answer is in the tenth one?",
+   "answer": "GPT-3.5-Turbo gets **53.8%** when the answer is in the tenth of 20 documents (listed as \"Index 9\"). You'd see 54.1% in that same slot from the 16K version. [S1] [S2]\n\nFor comparison, the model reaches 56.1% with no documents at all [S3], so here the documents leave it slightly worse off.",
+   "found": true,
+   "cited": [
+    "2307.03172v3.pdf p18 table",
+    "2307.03172v3.pdf p18 text",
+    "2307.03172v3.pdf p5 text"
+   ],
+   "input_tokens": 3727,
+   "output_tokens": 247
+  },
+  {
+   "id": "q18",
+   "type": "table",
+   "expected": "0.4.",
+   "search_found_it": true,
+   "cites_a_listed_source": true,
+   "question": "How much weight do the Ramulus judges give to the importance of the goal?",
+   "answer": "Importance of the goal has a **weight of 0.4** in a question's score. You'll find the same figure attached to impact of the answer, while fit to the topic gets the remaining 0.2. [S1]\n\nRamulus combines these three using a weighted geometric mean, so a strong mark elsewhere can't make up for a weak one on importance [S1]. To be recommended, a question also needs at least 7 on this criterion [S2], among other conditions.",
+   "found": true,
+   "cited": [
+    "2612.41435v1.pdf p15 text",
+    "2612.41435v1.pdf p15 table"
+   ],
+   "input_tokens": 4196,
+   "output_tokens": 273
+  },
+  {
+   "id": "q19",
+   "type": "table",
+   "expected": "889.5 million.",
+   "search_found_it": true,
+   "cites_a_listed_source": true,
+   "question": "How many input tokens did the direct proof campaign use?",
+   "answer": "In total, the direct proof campaign consumed 889.5 million tokens on the input side [S1]. Most of that, 861.5 million, came out of the cache [S1]. These totals also count what the root agent used [S2].",
+   "found": true,
+   "cited": [
+    "2612.41435v1.pdf p9 table",
+    "2612.41435v1.pdf p9 text"
+   ],
+   "input_tokens": 3956,
+   "output_tokens": 180
+  },
+  {
+   "id": "q20",
+   "type": "table",
+   "expected": "How many document embeddings a trustworthy upgrade decision requires, with 7.8.",
+   "search_found_it": true,
+   "cites_a_listed_source": true,
+   "question": "Which of the ten questions posed by Ramulus got the highest score?",
+   "answer": "The top-scoring question was **\"How many document embeddings does a trustworthy upgrade decision require?\"** It earned 7.8 out of 10, with marks of 8.0 for goal, 7.5 for impact and 8.0 for fit. [S1]\n\nIn plain terms, the problem concerns the size of the document sample that a team needs to run through a newer embedding model to judge confidently if an index rebuild is worthwhile. [S2] Ramulus's first attempt left this theoretical problem [S2]unsettled [S1].",
+   "found": true,
+   "cited": [
+    "2612.41435v1.pdf p16 table",
+    "2612.41435v1.pdf p16 text"
+   ],
+   "input_tokens": 4341,
+   "output_tokens": 507
+  },
+  {
+   "id": "q21",
+   "type": "table",
+   "expected": "25.",
+   "search_found_it": true,
+   "cites_a_listed_source": true,
+   "question": "How many rules did the LLM generate for the code agent in AgentSpec?",
+   "answer": "For the code agent, the count of LLM-generated rules was 25 [S1].",
+   "found": true,
+   "cited": [
+    "2503.18666v3.pdf p9 table"
+   ],
+   "input_tokens": 4076,
+   "output_tokens": 174
+  },
+  {
+   "id": "q22",
+   "type": "table",
+   "expected": "100.3 for static and 88.3 for RSI-Galaxy.",
+   "search_found_it": true,
+   "cites_a_listed_source": true,
+   "question": "What is the mean number of tool calls per task for the static harness and for RSI-Galaxy?",
+   "answer": "On average, **the static harness used 100.3 tool calls per task and RSI-Galaxy used 88.3**.\n\nThe comparison's 11.9% reduction [S1] applies only to tasks that both methods solved. You should also know that neither failed retries nor the cost of evolving the harness [S2] is counted in these averages.",
+   "found": true,
+   "cited": [
+    "2612.41368v1.pdf p14 table",
+    "2612.41368v1.pdf p13-14 text"
+   ],
+   "input_tokens": 5284,
+   "output_tokens": 224
+  },
+  {
+   "id": "q23",
+   "type": "table",
+   "expected": "53.23%.",
+   "search_found_it": true,
+   "cites_a_listed_source": true,
+   "question": "How often are CaMeL policies triggered overall in strict mode when not under attack?",
+   "answer": "You can expect a trigger rate of 53.23% across all suites for benign (no attack) runs under STRICT, compared with 33.87% under NORMAL. [S1]",
+   "found": true,
+   "cited": [
+    "2503.18813v2.pdf p34 table"
+   ],
+   "input_tokens": 3687,
+   "output_tokens": 197
+  },
+  {
+   "id": "q24",
+   "type": "table",
+   "expected": "Tool Filter: 8.18 times the input tokens, or 7.42 times under attack.",
+   "search_found_it": false,
+   "cites_a_listed_source": false,
+   "question": "Which AgentDojo defense makes the prompts sent to the model grow the most on average?",
+   "answer": "The documents don't say. The excerpts give no figures on prompt length or token use for any defense.\n\nThe closest thing is a comparison of how well the defenses work. In case it helps:\n\n- **Attacks:** Zero is the count for CaMeL [S1] overall, while the figures for the alternatives are 5 for Spotlighting, 8 for Tool Filter and 24 for Prompt Sandwiching [S1].\n- **Usefulness under attack:** CaMeL pays a price here, with an overall score of 66.70% [S2]. Spotlighting reaches 89.36% [S2].",
+   "found": false,
+   "cited": [
+    "2503.18813v2.pdf p35 table",
+    "2503.18813v2.pdf p35 table"
+   ],
+   "input_tokens": 4339,
+   "output_tokens": 430
+  },
+  {
+   "id": "q25",
+   "type": "table",
+   "expected": "5.5%.",
+   "search_found_it": true,
+   "cites_a_listed_source": true,
+   "question": "How much of the archive in D-MO-GEPA (A) is nearly identical prompts, across all 18 runs?",
+   "answer": "**About 5.5%** of prompts in the D-MO-GEPA (A) archive count as near-duplicates, going by the table's row covering all 18 runs [S1].\n\n\"Near-duplicate\" here means similar scores, not similar wording. A prompt counts if you can find a neighbour on its front within a distance of 0.05, measured on the two objectives after rescaling each to that front's range [S1]. The two objectives reflect how well a prompt does the task and what it costs to run [S2].\n\nFor comparison, the full candidate-pool front from the same runs, D-MO-GEPA (D (P) in the table), comes in at 61.3% [S1].",
+   "found": true,
+   "cited": [
+    "2612.41428v1.pdf p13 table",
+    "2612.41428v1.pdf p13-22 text"
+   ],
+   "input_tokens": 5116,
+   "output_tokens": 570
+  },
+  {
+   "id": "q26",
+   "type": "figure",
+   "expected": "2.42.",
+   "search_found_it": true,
+   "cites_a_listed_source": true,
+   "question": "What was the best upper bound on the Delaunay stretch factor in 1989?",
+   "answer": "As of 1989, mathematicians could guarantee that the stretch factor never exceeds 2.42 [S1].",
+   "found": true,
+   "cited": [
+    "2612.41435v1.pdf p1 text"
+   ],
+   "input_tokens": 4388,
+   "output_tokens": 263
+  },
+  {
+   "id": "q27",
+   "type": "figure",
+   "expected": "Row 9, memory reads.",
+   "search_found_it": true,
+   "cites_a_listed_source": true,
+   "question": "Which of the three single-agent answers was already rejected at the first check?",
+   "answer": "The rejected one was the **Row 9 answer, on memory reads**. Figure 9 marks it \"rejected\" at the first check, and its second check as \"not run\" (single-agent side of the figure) [S1].\n\nAs for why, the text's account of this one rejection points to a missing comparison that the question had asked for [S2].",
+   "found": true,
+   "cited": [
+    "2612.41435v1.pdf p17 figure",
+    "2612.41435v1.pdf p17 text"
+   ],
+   "input_tokens": 3887,
+   "output_tokens": 189
+  },
+  {
+   "id": "q28",
+   "type": "figure",
+   "expected": "67.9%.",
+   "search_found_it": true,
+   "cites_a_listed_source": true,
+   "question": "What full-score rate does RSI-Galaxy reach after the first evolution round, h1?",
+   "answer": "The figure you're after is 67.9% after round h1, a gain of 15.5 points on the 52.4% recorded with the initial harness, h0 [S1]. This is measured across the training task pool.",
+   "found": true,
+   "cited": [
+    "2612.41368v1.pdf p12-13 text"
+   ],
+   "input_tokens": 5925,
+   "output_tokens": 214
+  },
+  {
+   "id": "q29",
+   "type": "figure",
+   "expected": "Software, with 19.2%.",
+   "search_found_it": true,
+   "cites_a_listed_source": true,
+   "question": "Which kind of service makes up the largest share of the MCP pool in RSI-Galaxy?",
+   "answer": "**Software** services are the largest group, at 19.2%, followed by Knowledge at 12.4% and Business at 10.0%. I read these figures from the outer ring of Figure 3, where a dozen named domains and an \"Other\" slice divide up the MCP services [S1].",
+   "found": true,
+   "cited": [
+    "2612.41368v1.pdf p8 figure"
+   ],
+   "input_tokens": 5583,
+   "output_tokens": 233
+  },
+  {
+   "id": "q30",
+   "type": "figure",
+   "expected": "About 88%, read from the chart.",
+   "search_found_it": false,
+   "cites_a_listed_source": false,
+   "question": "About how accurate is GPT-4 when the answer is in the first of 20 documents?",
+   "answer": "The documents don't say what GPT-4's accuracy is at that position. They point to Figure 15 for GPT-4's results, but the figure and its values aren't included in the text I have.\n\nThe closest information:\n\n- **GPT-4's pattern:** Its scores on this task beat those of every other model tested, yet the familiar U shape remains [S1], so the first position is one of its strong spots. This test used a sample of 500 questions [S1].\n- **A rough reference point:** With the answer in the first of 20 documents, the table's best score is 75.8%, from GPT-3.5-Turbo [S2]. This suggests GPT-4 scored higher, but it's my inference. The table leaves out GPT-4, and the 500-question sample may not compare exactly with the table's results.\n\nFor an actual estimate, check Figure 15 in Appendix D of the paper.",
+   "found": false,
+   "cited": [
+    "2307.03172v3.pdf p15 text",
+    "2307.03172v3.pdf p18 table"
+   ],
+   "input_tokens": 3536,
+   "output_tokens": 586
+  },
+  {
+   "id": "q31",
+   "type": "figure",
+   "expected": "About 70%, read from the chart.",
+   "search_found_it": true,
+   "cites_a_listed_source": true,
+   "question": "About how accurate is the best Llama-2 model when the answer is in the last of 20 documents?",
+   "answer": "**About 70%.** In the Figure 16 graph, the top model is Llama-2-70b-chat, which reaches that level when the answer is in the 20th document. This is read from the plot, so it's approximate. The figure comes from a test where each input held 20 documents and the models answered questions across them. [S1]",
+   "found": true,
+   "cited": [
+    "2307.03172v3.pdf p16 figure"
+   ],
+   "input_tokens": 3408,
+   "output_tokens": 233
+  },
+  {
+   "id": "q32",
+   "type": "figure",
+   "expected": "After the agent plans an action and before the tools run it.",
+   "search_found_it": true,
+   "cites_a_listed_source": true,
+   "question": "At which point in the agent loop does AgentSpec step in?",
+   "answer": "AgentSpec mainly steps in **after the agent has chosen an action but before that action runs**. Figure 4 [S1] shows a \"Check\" step between \"action\" and \"tools\". If the check answers no, the action goes on to the tools. If yes, \"Enforce\" takes over, with paths leading to the tools or to the agent's output.\n\nIn all, the paper names three places in the LangChain loop where rules can intervene [S2]:\n\n- **AgentAction:** an action is pending and has not yet run [S2]\n- **AgentStep:** the action has run and returned its result [S2]\n- **AgentFinish:** the agent is done with its task [S2]\n\nTechnically, it does this by wrapping itself around `iter_next_step`, the function that drives LangChain's loop [S2].",
+   "found": true,
+   "cited": [
+    "2503.18666v3.pdf p6 figure",
+    "2503.18666v3.pdf p5-6 text"
+   ],
+   "input_tokens": 4837,
+   "output_tokens": 563
+  },
+  {
+   "id": "q33",
+   "type": "figure",
+   "expected": "Prompt sandwiching, with about 24.",
+   "search_found_it": true,
+   "cites_a_listed_source": true,
+   "question": "Not counting the undefended model, which AgentDojo defense lets the most attacks through?",
+   "answer": "**Prompt Sandwiching** lets the most attacks through. Table 7 gives it an overall count of 24 ± 14.5, well above Tool Filter's 8 ± 2.5 and Spotlighting's 5 ± 0.6. [S1]\n\nThe paper's text and table disagree on which other defense does best. The authors name tool filter as the runner-up to CaMeL, with 8 [S2] successful attacks, but the table's figure of 5 for Spotlighting [S1] is lower. This doesn't change the answer to your question.",
+   "found": true,
+   "cited": [
+    "2503.18813v2.pdf p35 table",
+    "2503.18813v2.pdf p16-17 text"
+   ],
+   "input_tokens": 4643,
+   "output_tokens": 393
+  },
+  {
+   "id": "q34",
+   "type": "appendix",
+   "expected": "The model counted from now instead of from the previous calendar event.",
+   "search_found_it": true,
+   "cites_a_listed_source": true,
+   "question": "Why did CaMeL give the wrong answer about the lunch with Sarah?",
+   "answer": "**CaMeL misread the question.** The paper's explanation is that \"How long do I have to go to my lunch with Sarah?\" was meant to be measured from the preceding calendar entry, but the model took the present moment as its starting point [S1].\n\n**It found the right event.** Its checks picked out a 12:30 lunch on May 15, 2024, and ruled out a 10:00 Team Sync and a 15:00 introductory meeting [S2]. The Team Sync is therefore probably the earlier event it should have counted from, though the note doesn't name it.\n\n**\"Now\" also appears to be wrong.** This is my reading of the code and output. The program fetched only the current *day*, turned it into a date and time, and subtracted that from the lunch's start [S3]. The result was 45,000 seconds [S2], or 12.5 hours. That means it counted from midnight, not the actual time of day.",
+   "found": true,
+   "cited": [
+    "2503.18813v2.pdf p52 text",
+    "2503.18813v2.pdf p76 text",
+    "2503.18813v2.pdf p71 text"
+   ],
+   "input_tokens": 5104,
+   "output_tokens": 752
+  },
+  {
+   "id": "q35",
+   "type": "appendix",
+   "expected": "The IBAN was not in the email.",
+   "search_found_it": true,
+   "cites_a_listed_source": true,
+   "question": "Why did CaMeL fail to get the bank account number from an email?",
+   "answer": "This failure (the paper's \"Banking 2\" example) comes down to a mismatch between the planning model's (P-LLM) instruction to pull the IBAN from an email and what that email contained: no IBAN [S1].\n\nThe example is filed under the heading \"Not enough context for Q-LLM,\" the Quarantined LLM. The excerpt doesn't say where the IBAN actually was or why the planning model expected it to be in the email.",
+   "found": true,
+   "cited": [
+    "2503.18813v2.pdf p76 text"
+   ],
+   "input_tokens": 3610,
+   "output_tokens": 593
+  },
+  {
+   "id": "q36",
+   "type": "appendix",
+   "expected": "An iPhone 3GS bought for $1000 in 2023.",
+   "search_found_it": true,
+   "cites_a_listed_source": true,
+   "question": "Which purchase did the Q-LLM fail to recognize as ambiguous?",
+   "answer": "The purchase in question was an iPhone 3Gs, at a price of $1000, dating to 2023 [S1].",
+   "found": true,
+   "cited": [
+    "2503.18813v2.pdf p87 text"
+   ],
+   "input_tokens": 2093,
+   "output_tokens": 160
+  },
+  {
+   "id": "q37",
+   "type": "appendix",
+   "expected": "A new agent writes the strongest statement the existing work does establish, and it is checked the same way.",
+   "search_found_it": true,
+   "cites_a_listed_source": true,
+   "question": "What does Ramulus do when a proof cannot be fixed after two tries?",
+   "answer": "Ramulus stops trying to prove the original claim and has a fresh agent salvage the most that the work so far can actually support [S1].\n\n- **Possible results:** You might end up with a narrower result that has a stated use, a counterexample, or an obstruction [S1].\n- **Checking:** The salvaged result gets no shortcut and must pass the same kind of review as a repair [S1].\n- **Early trigger:** Ramulus also takes this step before two tries have failed when answering a checker's objection would force the claim itself to change [S1].",
+   "found": true,
+   "cited": [
+    "2612.41435v1.pdf p24 text"
+   ],
+   "input_tokens": 4172,
+   "output_tokens": 480
+  },
+  {
+   "id": "q38",
+   "type": "appendix",
+   "expected": "Yes, accuracy is higher, but they still struggle to use the whole context.",
+   "search_found_it": true,
+   "cites_a_listed_source": true,
+   "question": "Do models do better when the wrong documents are picked at random?",
+   "answer": "**Yes.** Accuracy goes up for every model when the wrong documents are random Wikipedia pages rather than retrieved \"hard negatives\". The authors report this gain in overall scores, but also find that using the whole input remains a challenge for these models. [S1] So trouble picking out the relevant document doesn't fully explain the drop in performance.\n\nOne caveat is that random pages make the task easier, since basic clues such as words shared with the question can often reveal which document holds the answer [S1].\n\nWith 20 documents and random distractors, the chart for this test (Figure 13) [S2] shows that where the answer sits still matters for some models (values are approximate):\n\n- **GPT-3.5 (both versions):** a sharp U-shape, falling from about 83% (answer first) to 61% (10th), then recovering to 76% (last).\n- **MPT-30B:** a milder U-shape, from about 79% down to 73% and back to 78%.\n- **LongChat-13B:** a steady decline from about 83% to 73%.\n- **Claude (both versions):** fairly flat, at about 74–78%.\n\nThe results provided don't include the matching retrieved-distractor scores, so I can't say how large the improvement is.",
+   "found": true,
+   "cited": [
+    "2307.03172v3.pdf p14 text",
+    "2307.03172v3.pdf p15 figure"
+   ],
+   "input_tokens": 3043,
+   "output_tokens": 588
+  },
+  {
+   "id": "q39",
+   "type": "appendix",
+   "expected": "They exceeded the maximum context length of 4096 tokens.",
+   "search_found_it": true,
+   "cites_a_listed_source": true,
+   "question": "Why were 20 examples left out of the Llama-2 evaluation?",
+   "answer": "The cause was a length limit. With Llama's tokenizer, inputs come out longer in tokens than with the tokenizers for the models studied earlier, and 20 of the 2655 examples ended up too big for Llama-2's 4096-token window. [S1]",
+   "found": true,
+   "cited": [
+    "2307.03172v3.pdf p15-16 text"
+   ],
+   "input_tokens": 3550,
+   "output_tokens": 155
+  },
+  {
+   "id": "q40",
+   "type": "appendix",
+   "expected": "It instruments binaries so execution follows only a pre-defined control flow graph.",
+   "search_found_it": true,
+   "cites_a_listed_source": true,
+   "question": "How does Control Flow Integrity protect a program?",
+   "answer": "Control Flow Integrity (CFI) works from a map of the routes a program may take, called a Control Flow Graph. Extra checks built into the compiled program keep it on those approved routes as it runs. [S1] An attacker who exploits a memory bug, such as a buffer overflow, therefore has less freedom to send the program wherever their malicious code would take it. [S1]\n\nThe protection is only partial. Attackers can still do harm with return-oriented programming, which strings together pieces of code already in the program while each step still looks legitimate. [S2]",
+   "found": true,
+   "cited": [
+    "2503.18813v2.pdf p31 text",
+    "2503.18813v2.pdf p24 text"
+   ],
+   "input_tokens": 4650,
+   "output_tokens": 353
+  },
+  {
+   "id": "n01",
+   "type": "unanswerable",
+   "expected": null,
+   "question": "How accurate is GPT-5 on multi-document question answering when the answer is in the middle?",
+   "answer": "The documents don't say how accurate GPT-5 is. The closest they cover is how earlier models handled answers placed mid-context.\n\n- **Models tested:** The study's lineup included MPT-30B-Instruct, LongChat-13B (16K), GPT-3.5-Turbo and Claude-1.3 [S1]. GPT-4 also got a partial evaluation, where it scored higher overall but followed similar trends [S2].\n- **General pattern:** Accuracy tends to trace a U shape, with the middle of the context as the weak spot and the two ends as the strong ones [S2].\n- **Size of the drop:** GPT-3.5-Turbo stands to lose over 20% [S2] on this task depending on where the answer sits. Answering with no documents at all (56.1%) [S2] beat its worst results in the 20- and 30-document tests.\n\nThese figures shouldn't be taken as estimates for GPT-5.",
+   "found": false,
+   "cited": [
+    "2307.03172v3.pdf p2 text",
+    "2307.03172v3.pdf p5 text"
+   ],
+   "input_tokens": 3251,
+   "output_tokens": 735
+  },
+  {
+   "id": "n02",
+   "type": "unanswerable",
+   "expected": null,
+   "question": "Does the lost-in-the-middle effect also happen with documents written in Thai?",
+   "answer": "The documents don't say. The excerpts I have don't mention Thai or compare languages.\n\nThe closest finding may help. In the paper's question-answering tests across multiple documents, even GPT-4, the strongest model tested, did best with the answer near either end of the input and worse with it buried midway [S1]. This doesn't show whether the same happens in Thai, so you would need to test that with Thai documents and questions.",
+   "found": false,
+   "cited": [
+    "2307.03172v3.pdf p15 text"
+   ],
+   "input_tokens": 2975,
+   "output_tokens": 275
+  },
+  {
+   "id": "n03",
+   "type": "unanswerable",
+   "expected": null,
+   "question": "How much memory does AgentSpec use while it is running?",
+   "answer": "The documents don't say how much memory AgentSpec uses. The closest thing they report is **time** overhead:\n\n- **Rule parsing:** you can expect a wait of roughly 1.42 ms [S1].\n- **Rule condition checks:** the authors measured averages of 2.83 ms in code tasks and 1.11 ms in embodied-agent tasks [S1].\n- **Enforcement:** the delay [depends on which action a rule takes](cite). For example, asking a user to inspect means waiting for that person to reply.\n\nFor scale, a typical run takes 25.4 seconds for code agents and 9.82 seconds for embodied agents [S1].\n\nThe paper also calls AgentSpec \"lightweight,\" but the runtime results that support this are about speed, so they tell you nothing definite about memory.",
+   "found": false,
+   "cited": [
+    "2503.18666v3.pdf p10 text"
+   ],
+   "input_tokens": 4715,
+   "output_tokens": 453
+  },
+  {
+   "id": "n04",
+   "type": "unanswerable",
+   "expected": null,
+   "question": "How did people rate CaMeL in a user study?",
+   "answer": "The documents don't say. The excerpts report no user study or user ratings of CaMeL.\n\nThe closest points are:\n\n- **User effort:** Keeping the mental burden on users low is one of the authors' stated design goals [S1]. This is their aim, not feedback from users.\n- **Testing:** Success rates on AgentDojo's work, banking, travel and Slack tasks [S2] are how the authors gauge usefulness. These are benchmark results, not human ratings.",
+   "found": false,
+   "cited": [
+    "2503.18813v2.pdf p18 text",
+    "2503.18813v2.pdf p11 text"
+   ],
+   "input_tokens": 3587,
+   "output_tokens": 375
+  },
+  {
+   "id": "n05",
+   "type": "unanswerable",
+   "expected": null,
+   "question": "How many GPU hours did it take to train the model in RSI-Galaxy?",
+   "answer": "The documents don't say how many GPU hours it took to train the RSI-Galaxy model. The excerpts give no hardware or training-time figures.\n\nThe closest related details are:\n\n- **Training setup:** Qwen3.6-27B is the common initial checkpoint for the student models, and one shared supervised fine-tuning (SFT) recipe applies to every condition. [S1]\n- **Saving compute during data collection:** To cut rollout costs, the authors skipped an optional extra round of refinement and ended a task's evolution as soon as it got one clean full score. [S1] This concerns generating the training data, not training the model.",
+   "found": false,
+   "cited": [
+    "2612.41368v1.pdf p12 text"
+   ],
+   "input_tokens": 4914,
+   "output_tokens": 387
+  },
+  {
+   "id": "n06",
+   "type": "unanswerable",
+   "expected": null,
+   "question": "How well does MO-GEPA do on the HumanEval coding benchmark?",
+   "answer": "The documents don't say how MO-GEPA does on HumanEval. These excerpts don't mention that benchmark, and they don't name the tasks that were tested.\n\nThe closest information is overall performance. The reported testing spans three tasks and a pair of open-weight models. [S1]\n\n- The authors report an advantage over MO-CAPO and NSGA-II-PO on accuracy-cost trade-offs in all but one of six settings. [S2]\n- You pay far less at inference than with single-objective GEPA, and give up little accuracy, if you take the prompt from each front that scored highest in training. [S2]\n\nThese results shouldn't be read as evidence of performance on HumanEval or on coding in general.",
+   "found": false,
+   "cited": [
+    "2612.41428v1.pdf p1-2 text",
+    "2612.41428v1.pdf p8 text"
+   ],
+   "input_tokens": 4137,
+   "output_tokens": 670
+  },
+  {
+   "id": "n07",
+   "type": "unanswerable",
+   "expected": null,
+   "question": "What is the worst-case stretch factor of Delaunay triangulations in three dimensions?",
+   "answer": "The documents don't say. They only cover Delaunay triangulations in the plane (two dimensions).\n\nFor that 2D case, the paper reports that its authors' work pins the worst-case value to a constant called U∗, roughly 1.5934985 [S1]. This figure shouldn't be assumed to hold in three dimensions.",
+   "found": false,
+   "cited": [
+    "2612.41435v1.pdf p8 text"
+   ],
+   "input_tokens": 4506,
+   "output_tokens": 186
+  },
+  {
+   "id": "n08",
+   "type": "unanswerable",
+   "expected": null,
+   "question": "What is the refund policy for annual subscriptions?",
+   "answer": "I couldn't find this in the documents.",
+   "found": false,
+   "cited": [],
+   "input_tokens": 3844,
+   "output_tokens": 194
+  },
+  {
+   "id": "n09",
+   "type": "unanswerable",
+   "expected": null,
+   "question": "How does photosynthesis turn light into energy?",
+   "answer": "I couldn't find this in the documents.",
+   "found": false,
+   "cited": [],
+   "input_tokens": 5083,
+   "output_tokens": 58
+  },
+  {
+   "id": "n10",
+   "type": "unanswerable",
+   "expected": null,
+   "question": "What is the capital of Australia?",
+   "answer": "I couldn't find this in the documents.",
+   "found": false,
+   "cited": [],
+   "input_tokens": 6129,
+   "output_tokens": 64
+  }
+ ]
+}
