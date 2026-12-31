@@ -1,0 +1,14 @@
+docling==2.159.2
+# OCR backend for docling. Without it, docling falls back to RapidOCR's torch
+# weights, which fail to load under torch's weights_only=True default.
+onnxruntime==1.32.0
+# Baseline parser for parser_eval.
+pdfplumber==0.11.11
+# Picks the cuts in chunking_pipeline.
+langchain-text-splitters==1.2.0
+# Runs the embedding model in search_pipeline.
+sentence-transformers==6.3.0
+# Writes the answers in answer_pipeline.
+anthropic==2.25.0
+# Reads an API key from .env, if there is one.
+python-dotenv==1.2.5

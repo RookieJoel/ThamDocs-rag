@@ -1,0 +1,18 @@
+#agent
+.omc
+
+._*
+
+data/store/
+
+# downloaded models
+data/models/
+
+# API keys
+.env
+
+# Python cache
+__pycache__/
+
+# source PDFs, named by arXiv ID and version
+data/raw/
