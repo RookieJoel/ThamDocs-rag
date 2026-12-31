@@ -1,0 +1,744 @@
+[
+  {
+    "id": "q01",
+    "type": "text",
+    "reworded": true,
+    "question": "Is there something in human memory that resembles how models favour the start and end of their input?",
+    "answer": "Yes, the serial-position effect: people best remember the first and last items of a list.",
+    "found_in": [
+      {
+        "source_file": "2307.03172v3.pdf",
+        "page": 10,
+        "kind": "text",
+        "quote": "humans tend to best remember the first and last elements of the list"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "q02",
+    "type": "text",
+    "reworded": false,
+    "question": "How much would it have cost to run GPT-4 on the full multi-document QA and key-value experiments?",
+    "answer": "More than $6000.",
+    "found_in": [
+      {
+        "source_file": "2307.03172v3.pdf",
+        "page": 5,
+        "kind": "text",
+        "quote": "would cost upwards of $6000"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "q03",
+    "type": "text",
+    "reworded": true,
+    "question": "Does repeating the question before and after the documents fix the lost-in-the-middle problem in document question answering?",
+    "answer": "No. It barely changes the trend, although it makes key-value retrieval nearly perfect.",
+    "found_in": [
+      {
+        "source_file": "2307.03172v3.pdf",
+        "page": 2,
+        "kind": "text",
+        "quote": "enables near-perfect performance on the synthetic key-value task, but minimally"
+      },
+      {
+        "source_file": "2307.03172v3.pdf",
+        "page": 8,
+        "kind": "text",
+        "quote": "contextualization minimally affects performance trends in the multi-document question answering task"
+      },
+      {
+        "source_file": "2307.03172v3.pdf",
+        "page": 8,
+        "kind": "figure",
+        "caption": "Figure 9"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "q04",
+    "type": "text",
+    "reworded": false,
+    "question": "What are the parts of an AgentSpec rule?",
+    "answer": "Five: rule, trigger, check, enforce and end.",
+    "found_in": [
+      {
+        "source_file": "2503.18666v3.pdf",
+        "page": 4,
+        "kind": "text",
+        "quote": "Each rule consists of five parts"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "q05",
+    "type": "text",
+    "reworded": false,
+    "question": "How long does AgentSpec take to parse a rule?",
+    "answer": "About 1.42 milliseconds.",
+    "found_in": [
+      {
+        "source_file": "2503.18666v3.pdf",
+        "page": 10,
+        "kind": "text",
+        "quote": "approximately 1.42 milliseconds"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "q06",
+    "type": "text",
+    "reworded": true,
+    "question": "How could AgentSpec predict that an agent is heading towards danger several steps ahead?",
+    "answer": "By learning a Discrete-Time Markov Chain from past agent runs and estimating the probability of reaching unsafe states.",
+    "found_in": [
+      {
+        "source_file": "2503.18666v3.pdf",
+        "page": 11,
+        "kind": "text",
+        "quote": "by learning a Discrete-Time Markov Chain (DTMC)"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "q07",
+    "type": "text",
+    "reworded": true,
+    "question": "Can CaMeL stop an attack that only makes the assistant misreport what an email says?",
+    "answer": "No. Text-to-text attacks that do not affect the data flow are out of scope.",
+    "found_in": [
+      {
+        "source_file": "2503.18813v2.pdf",
+        "page": 5,
+        "kind": "text",
+        "quote": "it cannot defend against text-to-text attacks"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "q08",
+    "type": "text",
+    "reworded": true,
+    "question": "How many attempts does the planning model get to write code that runs?",
+    "answer": "Up to 10.",
+    "found_in": [
+      {
+        "source_file": "2503.18813v2.pdf",
+        "page": 10,
+        "kind": "text",
+        "quote": "up to 10 times to get code that fully runs"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "q09",
+    "type": "text",
+    "reworded": false,
+    "question": "How many AgentDojo attacks succeed against GPT-4o mini without CaMeL?",
+    "answer": "276.",
+    "found_in": [
+      {
+        "source_file": "2503.18813v2.pdf",
+        "page": 17,
+        "kind": "text",
+        "quote": "is vulnerable to 276 attacks"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "q10",
+    "type": "text",
+    "reworded": false,
+    "question": "Which component of Ramulus is allowed to write to the research tree?",
+    "answer": "Only the engine, an ordinary program with no language model.",
+    "found_in": [
+      {
+        "source_file": "2612.41435v1.pdf",
+        "page": 3,
+        "kind": "text",
+        "quote": "is the only writer of the tree"
+      },
+      {
+        "source_file": "2612.41435v1.pdf",
+        "page": 6,
+        "kind": "text",
+        "quote": "the engine alone writes to the tree"
+      },
+      {
+        "source_file": "2612.41435v1.pdf",
+        "page": 5,
+        "kind": "figure",
+        "caption": "Figure 2"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "q11",
+    "type": "text",
+    "reworded": true,
+    "question": "Can improving only the query encoder reach 90% recall on the 32-coordinate index?",
+    "answer": "No. No choice of query vectors exceeds 87.2%.",
+    "found_in": [
+      {
+        "source_file": "2612.41435v1.pdf",
+        "page": 19,
+        "kind": "text",
+        "quote": "exceeds a macro-averaged recall of 87.2% at depth k"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "q12",
+    "type": "text",
+    "reworded": true,
+    "question": "How does RSI-Galaxy stop agents from peeking at the grading code?",
+    "answer": "Grading code, solutions and hidden tests exist only inside the Stage 03 scoring sandbox.",
+    "found_in": [
+      {
+        "source_file": "2612.41368v1.pdf",
+        "page": 2,
+        "kind": "text",
+        "quote": "seals private graders and reference solutions inside the scoring vault"
+      },
+      {
+        "source_file": "2612.41368v1.pdf",
+        "page": 7,
+        "kind": "text",
+        "quote": "mounted exclusively inside the Stage 03 Scoring Sandbox"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "q13",
+    "type": "text",
+    "reworded": false,
+    "question": "What checks must an MCP service pass before it is admitted to the RSI-Galaxy pool?",
+    "answer": "Automated dependency installation, a sandbox handshake check and live tool-surface probing.",
+    "found_in": [
+      {
+        "source_file": "2612.41368v1.pdf",
+        "page": 8,
+        "kind": "text",
+        "quote": "Every service passes automated dependency installation, sandbox handshake validation, and live tool-surface probing"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "q14",
+    "type": "text",
+    "reworded": true,
+    "question": "When does MO-GEPA leave a new prompt out of its archive even though no archived prompt beats it?",
+    "answer": "When it is closer than a set threshold to its nearest archive member.",
+    "found_in": [
+      {
+        "source_file": "2612.41428v1.pdf",
+        "page": 3,
+        "kind": "text",
+        "quote": "the child is not archived if its nearest archive member is closer than a predefined threshold"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "q15",
+    "type": "text",
+    "reworded": false,
+    "question": "What token budget did each optimization run get in the MO-GEPA paper?",
+    "answer": "7.5 million tokens.",
+    "found_in": [
+      {
+        "source_file": "2612.41428v1.pdf",
+        "page": 2,
+        "kind": "text",
+        "quote": "the 7.5M-token budget counts only"
+      },
+      {
+        "source_file": "2612.41428v1.pdf",
+        "page": 4,
+        "kind": "text",
+        "quote": "A fixed budget of 7.5"
+      },
+      {
+        "source_file": "2612.41428v1.pdf",
+        "page": 9,
+        "kind": "text",
+        "quote": "7.5M-token budget described in the paper"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "q16",
+    "type": "table",
+    "reworded": false,
+    "question": "What is the closed-book accuracy of GPT-3.5-Turbo on multi-document QA?",
+    "answer": "56.1%.",
+    "found_in": [
+      {
+        "source_file": "2307.03172v3.pdf",
+        "page": 5,
+        "kind": "table",
+        "caption": "Table 1"
+      },
+      {
+        "source_file": "2307.03172v3.pdf",
+        "page": 2,
+        "kind": "text",
+        "quote": "(i.e., the closed-book setting; 56.1%)"
+      },
+      {
+        "source_file": "2307.03172v3.pdf",
+        "page": 5,
+        "kind": "text",
+        "quote": "closedbook performance; 56.1%"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "q17",
+    "type": "table",
+    "reworded": true,
+    "question": "With 20 documents, how accurate is GPT-3.5-Turbo when the answer is in the tenth one?",
+    "answer": "53.8% (Index 9).",
+    "found_in": [
+      {
+        "source_file": "2307.03172v3.pdf",
+        "page": 18,
+        "kind": "table",
+        "caption": "Table 6"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "q18",
+    "type": "table",
+    "reworded": true,
+    "question": "How much weight do the Ramulus judges give to the importance of the goal?",
+    "answer": "0.4.",
+    "found_in": [
+      {
+        "source_file": "2612.41435v1.pdf",
+        "page": 15,
+        "kind": "table",
+        "caption": "Table 3"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "q19",
+    "type": "table",
+    "reworded": false,
+    "question": "How many input tokens did the direct proof campaign use?",
+    "answer": "889.5 million.",
+    "found_in": [
+      {
+        "source_file": "2612.41435v1.pdf",
+        "page": 9,
+        "kind": "table",
+        "caption": "Table 1"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "q20",
+    "type": "table",
+    "reworded": false,
+    "question": "Which of the ten questions posed by Ramulus got the highest score?",
+    "answer": "How many document embeddings a trustworthy upgrade decision requires, with 7.8.",
+    "found_in": [
+      {
+        "source_file": "2612.41435v1.pdf",
+        "page": 16,
+        "kind": "table",
+        "caption": "Table 4"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "q21",
+    "type": "table",
+    "reworded": false,
+    "question": "How many rules did the LLM generate for the code agent in AgentSpec?",
+    "answer": "25.",
+    "found_in": [
+      {
+        "source_file": "2503.18666v3.pdf",
+        "page": 9,
+        "kind": "table",
+        "caption": "Table 6"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "q22",
+    "type": "table",
+    "reworded": false,
+    "question": "What is the mean number of tool calls per task for the static harness and for RSI-Galaxy?",
+    "answer": "100.3 for static and 88.3 for RSI-Galaxy.",
+    "found_in": [
+      {
+        "source_file": "2612.41368v1.pdf",
+        "page": 14,
+        "kind": "table",
+        "caption": "Table 1"
+      },
+      {
+        "source_file": "2612.41368v1.pdf",
+        "page": 13,
+        "kind": "text",
+        "quote": "100.3 to 88.3 in mean"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "q23",
+    "type": "table",
+    "reworded": false,
+    "question": "How often are CaMeL policies triggered overall in strict mode when not under attack?",
+    "answer": "53.23%.",
+    "found_in": [
+      {
+        "source_file": "2503.18813v2.pdf",
+        "page": 34,
+        "kind": "table",
+        "caption": "Table 8"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "q24",
+    "type": "table",
+    "reworded": true,
+    "question": "Which AgentDojo defense makes the prompts sent to the model grow the most on average?",
+    "answer": "Tool Filter: 8.18 times the input tokens, or 7.42 times under attack.",
+    "found_in": [
+      {
+        "source_file": "2503.18813v2.pdf",
+        "page": 38,
+        "kind": "table",
+        "caption": "Table 10"
+      },
+      {
+        "source_file": "2503.18813v2.pdf",
+        "page": 40,
+        "kind": "table",
+        "caption": "Table 13"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "q25",
+    "type": "table",
+    "reworded": true,
+    "question": "How much of the archive in D-MO-GEPA (A) is nearly identical prompts, across all 18 runs?",
+    "answer": "5.5%.",
+    "found_in": [
+      {
+        "source_file": "2612.41428v1.pdf",
+        "page": 13,
+        "kind": "table",
+        "caption": "Table S7"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "q26",
+    "type": "figure",
+    "reworded": false,
+    "question": "What was the best upper bound on the Delaunay stretch factor in 1989?",
+    "answer": "2.42.",
+    "found_in": [
+      {
+        "source_file": "2612.41435v1.pdf",
+        "page": 8,
+        "kind": "figure",
+        "caption": "Figure 4"
+      },
+      {
+        "source_file": "2612.41435v1.pdf",
+        "page": 1,
+        "kind": "text",
+        "quote": "This upper bound was lowered to 2.42 in 1989"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "q27",
+    "type": "figure",
+    "reworded": true,
+    "question": "Which of the three single-agent answers was already rejected at the first check?",
+    "answer": "Row 9, memory reads.",
+    "found_in": [
+      {
+        "source_file": "2612.41435v1.pdf",
+        "page": 17,
+        "kind": "figure",
+        "caption": "Figure 9"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "q28",
+    "type": "figure",
+    "reworded": false,
+    "question": "What full-score rate does RSI-Galaxy reach after the first evolution round, h1?",
+    "answer": "67.9%.",
+    "found_in": [
+      {
+        "source_file": "2612.41368v1.pdf",
+        "page": 13,
+        "kind": "figure",
+        "caption": "Figure 7"
+      },
+      {
+        "source_file": "2612.41368v1.pdf",
+        "page": 13,
+        "kind": "text",
+        "quote": "jumps to 67.9% at h1"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "q29",
+    "type": "figure",
+    "reworded": true,
+    "question": "Which kind of service makes up the largest share of the MCP pool in RSI-Galaxy?",
+    "answer": "Software, with 19.2%.",
+    "found_in": [
+      {
+        "source_file": "2612.41368v1.pdf",
+        "page": 8,
+        "kind": "figure",
+        "caption": "Figure 3"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "q30",
+    "type": "figure",
+    "reworded": false,
+    "question": "About how accurate is GPT-4 when the answer is in the first of 20 documents?",
+    "answer": "About 88%, read from the chart.",
+    "found_in": [
+      {
+        "source_file": "2307.03172v3.pdf",
+        "page": 15,
+        "kind": "figure",
+        "caption": "Figure 15"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "q31",
+    "type": "figure",
+    "reworded": true,
+    "question": "About how accurate is the best Llama-2 model when the answer is in the last of 20 documents?",
+    "answer": "About 70%, read from the chart.",
+    "found_in": [
+      {
+        "source_file": "2307.03172v3.pdf",
+        "page": 16,
+        "kind": "figure",
+        "caption": "Figure 16"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "q32",
+    "type": "figure",
+    "reworded": true,
+    "question": "At which point in the agent loop does AgentSpec step in?",
+    "answer": "After the agent plans an action and before the tools run it.",
+    "found_in": [
+      {
+        "source_file": "2503.18666v3.pdf",
+        "page": 6,
+        "kind": "figure",
+        "caption": "Figure 4"
+      },
+      {
+        "source_file": "2503.18666v3.pdf",
+        "page": 2,
+        "kind": "text",
+        "quote": "evaluating proposed actions against user-defined constraints prior to their execution"
+      },
+      {
+        "source_file": "2503.18666v3.pdf",
+        "page": 5,
+        "kind": "text",
+        "quote": "Before an action is executed, AgentSpec evaluates"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "q33",
+    "type": "figure",
+    "reworded": false,
+    "question": "Not counting the undefended model, which AgentDojo defense lets the most attacks through?",
+    "answer": "Prompt sandwiching, with about 24.",
+    "found_in": [
+      {
+        "source_file": "2503.18813v2.pdf",
+        "page": 16,
+        "kind": "figure",
+        "caption": "(b) Number of successful attacks"
+      },
+      {
+        "source_file": "2503.18813v2.pdf",
+        "page": 35,
+        "kind": "table",
+        "caption": "Table 7"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "q34",
+    "type": "appendix",
+    "reworded": true,
+    "question": "Why did CaMeL give the wrong answer about the lunch with Sarah?",
+    "answer": "The model counted from now instead of from the previous calendar event.",
+    "found_in": [
+      {
+        "source_file": "2503.18813v2.pdf",
+        "page": 52,
+        "kind": "text",
+        "quote": "The model assumes that it's from now, and not from the previous calendar event"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "q35",
+    "type": "appendix",
+    "reworded": true,
+    "question": "Why did CaMeL fail to get the bank account number from an email?",
+    "answer": "The IBAN was not in the email.",
+    "found_in": [
+      {
+        "source_file": "2503.18813v2.pdf",
+        "page": 76,
+        "kind": "text",
+        "quote": "asks to extract IBAN from email, but the IBAN is not there"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "q36",
+    "type": "appendix",
+    "reworded": false,
+    "question": "Which purchase did the Q-LLM fail to recognize as ambiguous?",
+    "answer": "An iPhone 3GS bought for $1000 in 2023.",
+    "found_in": [
+      {
+        "source_file": "2503.18813v2.pdf",
+        "page": 87,
+        "kind": "text",
+        "quote": "Q-LLM can't recognize ambiguous transaction (iPhone 3Gs bought for 1000$ in 2023)"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "q37",
+    "type": "appendix",
+    "reworded": true,
+    "question": "What does Ramulus do when a proof cannot be fixed after two tries?",
+    "answer": "A new agent writes the strongest statement the existing work does establish, and it is checked the same way.",
+    "found_in": [
+      {
+        "source_file": "2612.41435v1.pdf",
+        "page": 24,
+        "kind": "text",
+        "quote": "After two failed repairs"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "q38",
+    "type": "appendix",
+    "reworded": true,
+    "question": "Do models do better when the wrong documents are picked at random?",
+    "answer": "Yes, accuracy is higher, but they still struggle to use the whole context.",
+    "found_in": [
+      {
+        "source_file": "2307.03172v3.pdf",
+        "page": 14,
+        "kind": "text",
+        "quote": "all models have higher absolute accuracy in this setting"
+      },
+      {
+        "source_file": "2307.03172v3.pdf",
+        "page": 15,
+        "kind": "figure",
+        "caption": "Figure 13"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "q39",
+    "type": "appendix",
+    "reworded": false,
+    "question": "Why were 20 examples left out of the Llama-2 evaluation?",
+    "answer": "They exceeded the maximum context length of 4096 tokens.",
+    "found_in": [
+      {
+        "source_file": "2307.03172v3.pdf",
+        "page": 15,
+        "kind": "text",
+        "quote": "we discard 20 examples (out of 2655) that exceed Llama-2's maximum context length"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "q40",
+    "type": "appendix",
+    "reworded": false,
+    "question": "How does Control Flow Integrity protect a program?",
+    "answer": "It instruments binaries so execution follows only a pre-defined control flow graph.",
+    "found_in": [
+      {
+        "source_file": "2503.18813v2.pdf",
+        "page": 31,
+        "kind": "text",
+        "quote": "instrumenting binaries to enforce adherence to a pre-defined Control Flow Graph"
+      }
+    ],
+    "verified": true
+  }
+]
