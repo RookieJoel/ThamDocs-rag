@@ -1,0 +1,33 @@
+{
+  "page_id": "2612.41435v1-p016",
+  "source_file": "2612.41435v1.pdf",
+  "page": 16,
+  "category": "table",
+  "verified": false,
+  "should_flag": false,
+  "reading_order": [
+    "lists the ten questions in the order",
+    "shows the three parts of a question",
+    "accounts for the noise at a single query",
+    "The question of row 1 has the highest score"
+  ],
+  "tables": [
+    {
+      "caption": "Table 4",
+      "cells": [
+        ["", "Question", "Kind", "First attempt", "Goal", "Impact", "Fit", "Score"],
+        ["1", "How many document embeddings does a trustworthy upgrade decision require?", "T", "open", "8.0", "7.5", "8.0", "7.8"],
+        ["2", "Can four-bit embeddings preserve answer sets that FP16 makes impossible at the same storage cost?", "E", "answered", "7.0", "7.5", "9.5", "7.6"],
+        ["3", "How many values must a reusable attention index retrieve?", "T", "answered", "7.0", "8.0", "8.0", "7.6"],
+        ["4", "How many Hadamard passes make two-bit feedback regret predictable?", "T", "open", "6.5", "7.0", "8.0", "7.0"],
+        ["5", "How much router data can certify recovery after a mixture switch?", "T", "open", "7.0", "6.5", "7.5", "6.9"],
+        ["6", "How many near misses can one vector screen before MaxSim reranking?", "T", "open", "7.5", "6.0", "7.0", "6.8"],
+        ["7", "What mean KL protects 99% of next-token decisions?", "T", "answered", "6.0", "7.0", "7.5", "6.7"],
+        ["8", "Can one 4,096-byte embedding preserve nine matches across changing catalogues?", "T", "open", "7.0", "6.0", "7.0", "6.6"],
+        ["9", "How many exact keys must a compressed language-model memory read?", "T", "answered", "6.0", "7.0", "6.5", "6.5"],
+        ["10", "Can attention-cell crossings preserve changed chart answers at lower serving cost?", "E", "open", "6.5", "4.0", "4.0", "4.9"]
+      ]
+    }
+  ],
+  "figures": []
+}

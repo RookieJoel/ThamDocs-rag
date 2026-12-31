@@ -1,0 +1,18 @@
+{
+  "page_id": "2307.03172v3-p003",
+  "source_file": "2307.03172v3.pdf",
+  "page": 3,
+  "category": "text",
+  "verified": false,
+  "should_flag": false,
+  "reading_order": [
+    "models with longer input contexts is a trade-off",
+    "Our analysis provides a better understanding",
+    "Our goal is to better understand how language models",
+    "This task requires the model to access the",
+    "We instantiate this task with data from",
+    "we use accuracy as our primary evaluation"
+  ],
+  "tables": [],
+  "figures": []
+}

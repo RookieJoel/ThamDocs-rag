@@ -1,0 +1,41 @@
+{
+  "page_id": "2612.41368v1-p011",
+  "source_file": "2612.41368v1.pdf",
+  "page": 11,
+  "category": "figure",
+  "verified": false,
+  "should_flag": false,
+  "reading_order": [
+    "We define task difficulty exogenously",
+    "every one of the 18 disjoint",
+    "gains grow monotonically with difficulty",
+    "have small denominators"
+  ],
+  "tables": [],
+  "figures": [
+    {
+      "caption": "Figure 5",
+      "key_facts": [
+        ["66.33"],
+        ["60.67"],
+        ["90.55"],
+        ["88.19"],
+        ["80.40", "80.4"],
+        ["79.60", "79.6"],
+        ["11.25"],
+        ["9.22"]
+      ]
+    },
+    {
+      "caption": "Figure 6",
+      "key_facts": [
+        ["53.67"],
+        ["70.38"],
+        ["53.17"],
+        ["67.52"],
+        ["71.53"],
+        ["70.41"]
+      ]
+    }
+  ]
+}

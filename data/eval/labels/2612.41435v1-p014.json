@@ -1,0 +1,31 @@
+{
+  "page_id": "2612.41435v1-p014",
+  "source_file": "2612.41435v1.pdf",
+  "page": 14,
+  "category": "table",
+  "verified": true,
+  "should_flag": false,
+  "reading_order": [
+    "Both proofs contain steps that a computer verifies",
+    "We also gave the two problems to the language model",
+    "gives the bounds that the four answers report",
+    "All four answers thus report the lower bound",
+    "The campaigns of Ramulus show the same difference",
+    "The second result is at the start"
+  ],
+  "tables": [
+    {
+      "caption": "Table 2",
+      "cells": [
+        ["Problem", "Setting", "Lower bound", "Upper bound"],
+        ["Proof through chains (later campaign)", "Web interface", "U∗", "< 1.5949"],
+        ["Proof through chains (later campaign)", "Single agent", "U∗", "< 1.5949"],
+        ["Proof through chains (later campaign)", "Ramulus", "U∗", "U∗"],
+        ["Direct proof", "Web interface", "U∗", "7/4"],
+        ["Direct proof", "Single agent", "U∗", "1.8"],
+        ["Direct proof", "Ramulus", "U∗", "U∗"]
+      ]
+    }
+  ],
+  "figures": []
+}

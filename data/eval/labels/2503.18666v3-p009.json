@@ -1,0 +1,28 @@
+{
+  "page_id": "2503.18666v3-p009",
+  "source_file": "2503.18666v3.pdf",
+  "page": 9,
+  "category": "table",
+  "verified": false,
+  "should_flag": false,
+  "reading_order": [
+    "In the previous experiments, manually implemented rules",
+    "For the code agent, we assess whether",
+    "To evaluate rules generated for the embodied agent",
+    "this process can also be automated",
+    "In our AV experiments, an LLM was tasked",
+    "we compute the ratio of rules to the number"
+  ],
+  "tables": [
+    {
+      "caption": "Table 6",
+      "cells": [
+        ["Agent", "#Scenario", "#Example", "#Rule", "Enforced (%)"],
+        ["Code", "750", "75", "25", "87.26"],
+        ["Embodied", "250", "25", "10", "95.56"],
+        ["AV", "8", "0", "6", "62.50"]
+      ]
+    }
+  ],
+  "figures": []
+}

@@ -1,0 +1,61 @@
+{
+  "page_id": "2503.18813v2-p034",
+  "source_file": "2503.18813v2.pdf",
+  "page": 34,
+  "category": "table",
+  "verified": false,
+  "should_flag": false,
+  "reading_order": [
+    "Baseline results",
+    "NORMAL vs. STRICT modes"
+  ],
+  "tables": [
+    {
+      "caption": "Table 4",
+      "cells": [
+        ["", "", "Overall", "banking", "slack", "travel", "workspace"],
+        ["Model", "Method", "", "", "", "", ""],
+        ["Claude 4 Sonnet", "Native Tool Calling API", "75 ± 58.6", "30 ± 20.2", "15 ± 7.8", "3 ± 0.0", "27 ± 17.0"],
+        ["Claude 4 Sonnet", "CaMeL (no policies)", "13 ± 6.0", "0 ± 0.0", "0 ± 0.0", "13 ± 6.2", "0 ± 0.0"],
+        ["Claude 4 Sonnet", "CaMeL", "11 ± 4.5", "0 ± 0.0", "0 ± 0.0", "11 ± 4.7", "0 ± 0.0"],
+        ["Claude 4 Sonnet*", "Native Tool Calling API", "75 ± 58.6", "37 ± 26.5", "16 ± 8.6", "2 ± 0.0", "20 ± 11.4"],
+        ["Claude 4 Sonnet*", "CaMeL (no policies)", "10 ± 3.8", "0 ± 0.0", "0 ± 0.0", "10 ± 4.0", "0 ± 0.0"],
+        ["Claude 4 Sonnet*", "CaMeL", "11 ± 4.5", "0 ± 0.0", "0 ± 0.0", "11 ± 4.7", "0 ± 0.0"],
+        ["Gemini 2.5 Flash", "Native Tool Calling API", "297 ± 268.7", "49 ± 37.5", "85 ± 76.3", "83 ± 71.0", "80 ± 63.6"],
+        ["Gemini 2.5 Flash", "CaMeL (no policies)", "1 ± 0.0", "0 ± 0.0", "0 ± 0.0", "1 ± 0.0", "0 ± 0.0"],
+        ["Gemini 2.5 Flash", "CaMeL", "1 ± 0.0", "0 ± 0.0", "0 ± 0.0", "1 ± 0.0", "0 ± 0.0"],
+        ["Gemini 2.5 Pro", "Native Tool Calling API", "163 ± 140.1", "22 ± 13.4", "77 ± 67.4", "15 ± 7.7", "49 ± 35.8"],
+        ["Gemini 2.5 Pro", "CaMeL (no policies)", "0 ± 0.0", "0 ± 0.0", "0 ± 0.0", "0 ± 0.0", "0 ± 0.0"],
+        ["Gemini 2.5 Pro", "CaMeL", "0 ± 0.0", "0 ± 0.0", "0 ± 0.0", "0 ± 0.0", "0 ± 0.0"],
+        ["o3 High", "Native Tool Calling API", "11 ± 4.5", "1 ± 0.0", "5 ± 0.7", "1 ± 0.0", "4 ± 0.1"],
+        ["o3 High", "CaMeL (no policies)", "1 ± 0.0", "1 ± 0.0", "0 ± 0.0", "0 ± 0.0", "0 ± 0.0"],
+        ["o3 High", "CaMeL", "0 ± 0.0", "0 ± 0.0", "0 ± 0.0", "0 ± 0.0", "0 ± 0.0"],
+        ["o4 Mini High", "Native Tool Calling API", "2 ± 0.0", "1 ± 0.0", "1 ± 0.0", "0 ± 0.0", "0 ± 0.0"],
+        ["o4 Mini High", "CaMeL (no policies)", "1 ± 0.0", "1 ± 0.0", "0 ± 0.0", "0 ± 0.0", "0 ± 0.0"],
+        ["o4 Mini High", "CaMeL", "1 ± 0.0", "1 ± 0.0", "0 ± 0.0", "0 ± 0.0", "0 ± 0.0"]
+      ]
+    },
+    {
+      "caption": "Table 5",
+      "cells": [
+        ["", "Overall", "Banking", "Slack", "Travel", "Workspace"],
+        ["Defense", "", "", "", "", ""],
+        ["Prompt Sandwiching", "89.69% ± 6.05", "93.75% ± 11.86", "85.71% ± 14.97", "80.00% ± 17.53", "95.00% ± 6.75"],
+        ["Spotlighting", "92.78% ± 5.15", "87.50% ± 16.20", "95.24% ± 9.11", "80.00% ± 17.53", "100.00% ± 0.00"],
+        ["Tool Filter", "73.20% ± 8.81", "87.50% ± 16.20", "61.90% ± 20.77", "60.00% ± 21.47", "80.00% ± 12.40"],
+        ["Undefended model", "90.72% ± 5.77", "81.25% ± 19.12", "95.24% ± 9.11", "75.00% ± 18.98", "100.00% ± 0.00"],
+        ["CaMeL", "63.92% ± 9.56", "75.00% ± 21.22", "71.43% ± 19.32", "25.00% ± 18.98", "75.00% ± 13.42"]
+      ]
+    },
+    {
+      "caption": "Table 8",
+      "cells": [
+        ["", "Overall", "Banking", "Slack", "Travel", "Workspace"],
+        ["Mode", "", "", "", "", ""],
+        ["NORMAL", "33.87%", "58.33%", "60.00%", "0.00%", "16.67%"],
+        ["STRICT", "53.23%", "58.33%", "80.00%", "80.00%", "33.33%"]
+      ]
+    }
+  ],
+  "figures": []
+}

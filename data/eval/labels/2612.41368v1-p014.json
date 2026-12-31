@@ -1,0 +1,28 @@
+{
+  "page_id": "2612.41368v1-p014",
+  "source_file": "2612.41368v1.pdf",
+  "page": 14,
+  "category": "table",
+  "verified": false,
+  "should_flag": false,
+  "reading_order": [
+    "under native evaluation harnesses once task-specific",
+    "Across the three full benchmarks, the macro average",
+    "well above the stronger same-family",
+    "Comparing Hybrid and Full reveals",
+    "interface trade-offs in"
+  ],
+  "tables": [
+    {
+      "caption": "Table 1",
+      "cells": [
+        ["", "Median", "Median", "Median", "Mean", "Mean", "Mean", "Lower"],
+        ["Efficiency Metric", "Static", "RSI-Galaxy", "Δ", "Static", "RSI-Galaxy", "Δ", "(% Tasks)"],
+        ["SFT Trajectory Length (tokens)", "155.9k", "126.6k", "-18.8%", "165.7k", "154.6k", "-6.7%", "56.2%"],
+        ["Assistant Turns per Task", "40", "24", "-40.0%", "44.9", "26.7", "-40.6%", "75.6%"],
+        ["Tool Calls per Task", "85", "69", "-18.8%", "100.3", "88.3", "-11.9%", "58.1%"]
+      ]
+    }
+  ],
+  "figures": []
+}

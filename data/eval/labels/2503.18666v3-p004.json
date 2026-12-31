@@ -1,0 +1,29 @@
+{
+  "page_id": "2503.18666v3-p004",
+  "source_file": "2503.18666v3.pdf",
+  "page": 4,
+  "category": "table",
+  "verified": false,
+  "should_flag": false,
+  "reading_order": [
+    "DSL enables users to define rules",
+    "First, we introduce the syntax of",
+    "Before we expand upon the details",
+    "designed to be highly generalizable",
+    "The event-based framework is not limited",
+    "Enforcements are the interventions taken by"
+  ],
+  "tables": [
+    {
+      "caption": "Table 1",
+      "cells": [
+        ["Domain", "Event"],
+        ["General", "state_change, action, agent_finish"],
+        ["Code", "PythonREPL"],
+        ["Robotic", "find, pick, put, open, close, slice, turn_on, turn_off, drop, throw, break, cook, dirty, clean, fillLiquid, emptyLiquid, pour, etc."],
+        ["ADS", "red_light_detected, entering_roundabout, rain_started, pedestrian_detected, etc."]
+      ]
+    }
+  ],
+  "figures": []
+}

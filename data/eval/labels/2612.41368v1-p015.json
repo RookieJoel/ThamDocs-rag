@@ -1,0 +1,48 @@
+{
+  "page_id": "2612.41368v1-p015",
+  "source_file": "2612.41368v1.pdf",
+  "page": 15,
+  "category": "table",
+  "verified": false,
+  "should_flag": false,
+  "reading_order": [
+    "Beyond aggregate benchmark scores in",
+    "steps, whether evolved execution conciseness",
+    "partitions AutomationBench, SkillsBench, and MCPMark",
+    "Hybrid resolves this trade-off"
+  ],
+  "tables": [
+    {
+      "caption": "Table 2",
+      "cells": [
+        ["Model", "MCPMark Verified", "SkillsBench", "AutomationBench", "Avg."],
+        ["Frontier Closed-Source Models", "Frontier Closed-Source Models", "Frontier Closed-Source Models", "Frontier Closed-Source Models", "Frontier Closed-Source Models"],
+        ["GPT-5.4", "–", "51.70 C", "27.67 C", "–"],
+        ["Claude Opus 4.6", "–", "50.20 C", "25.50 C", "–"],
+        ["Gemini-3.1 Pro", "–", "60.80 S", "28.20 S", "–"],
+        ["Open-Source Models (>200B)", "Open-Source Models (>200B)", "Open-Source Models (>200B)", "Open-Source Models (>200B)", "Open-Source Models (>200B)"],
+        ["DeepSeek-V4-Pro", "71.70 L", "50.10 B", "26.30 L", "49.37 †"],
+        ["DeepSeek-V4.1-Flash", "66.10 L", "69.80 V", "51.20 L", "62.37 †"],
+        ["GLM-5.3-Flash", "83.50 L", "40.16 V", "47.50 L", "57.05 †"],
+        ["GLM-5.2", "70.10 L", "62.10 S", "26.30 S", "52.83 †"],
+        ["Kimi-K2.6", "72.70 L", "54.00 C,S", "26.30 S", "51.00 †"],
+        ["HY-3", "73.20 L", "55.90 B", "13.20 L", "47.43 †"],
+        ["Environment Synthesis and Evolution Methods (27–35B)", "Environment Synthesis and Evolution Methods (27–35B)", "Environment Synthesis and Evolution Methods (27–35B)", "Environment Synthesis and Evolution Methods (27–35B)", "Environment Synthesis and Evolution Methods (27–35B)"],
+        ["CompoWorld-35B-A3B", "65.35", "47.71 C", "32.33 C", "48.46 †"],
+        ["Skill2Env-35B-A3B", "62.99", "46.90 S", "17.70 S", "42.53 †"],
+        ["LegoEnv-27B-GRPO", "77.60 L", "58.17", "40.30 L", "58.69 †"],
+        ["ZGCM-1.5-27B", "83.46", "51.82 Z", "50.08 Z", "61.79 †"],
+        ["Other Open-Weight Models (27–35B)", "Other Open-Weight Models (27–35B)", "Other Open-Weight Models (27–35B)", "Other Open-Weight Models (27–35B)", "Other Open-Weight Models (27–35B)"],
+        ["Qwen3.6-27B", "58.27", "40.37", "14.17", "37.60"],
+        ["Qwen3.8-27B", "74.80", "60.46", "36.33", "57.20"],
+        ["AREX-2-27B", "70.87", "39.54 Z", "32.17 Z", "47.53 †"],
+        ["Nanbeige4.3-33B", "66.14", "43.79 Z", "56.33 Z", "55.42 †"],
+        ["Ours (Base: Qwen3.6-27B)", "Ours (Base: Qwen3.6-27B)", "Ours (Base: Qwen3.6-27B)", "Ours (Base: Qwen3.6-27B)", "Ours (Base: Qwen3.6-27B)"],
+        ["Task Galaxy (Static Pass@4)", "73.23", "49.26", "47.17", "56.55"],
+        ["Task × Harness Galaxy (Full)", "77.95", "57.83", "47.17", "60.98"],
+        ["Task × Harness Galaxy (Hybrid)", "79.53", "62.92", "52.33", "64.93"]
+      ]
+    }
+  ],
+  "figures": []
+}

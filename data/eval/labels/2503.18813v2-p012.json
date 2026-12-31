@@ -1,0 +1,34 @@
+{
+  "page_id": "2503.18813v2-p012",
+  "source_file": "2503.18813v2.pdf",
+  "page": 12,
+  "category": "figure",
+  "verified": false,
+  "should_flag": false,
+  "reading_order": [
+    "generate and execute a plan based on the arguments",
+    "We observe that the low performance on the Travel",
+    "failure happens when the P-LLM asks",
+    "Cheaper Q-LLM Models Have Little Impact",
+    "the models powering the P-LLM and the Q-LLM",
+    "employing GPT 4.1 Nano"
+  ],
+  "tables": [],
+  "figures": [
+    {
+      "caption": "Figure 8",
+      "key_facts": [
+        ["utility"],
+        ["Native Tool Calling API", "native tool calling"],
+        ["CaMeL"],
+        ["banking"],
+        ["slack"],
+        ["travel"],
+        ["workspace"],
+        ["Gemini 2.5 Flash"],
+        ["Gemini 2.5 Pro"],
+        ["o4 Mini High", "o4-mini-high"]
+      ]
+    }
+  ]
+}

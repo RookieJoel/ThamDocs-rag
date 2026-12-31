@@ -1,0 +1,30 @@
+{
+  "page_id": "2612.41435v1-p015",
+  "source_file": "2612.41435v1.pdf",
+  "page": 15,
+  "category": "table",
+  "verified": false,
+  "should_flag": false,
+  "reading_order": [
+    "states how a question is attempted",
+    "A question consists of a goal",
+    "An attempt that claims an answer is checked",
+    "Four judges then score",
+    "is the weighted geometric mean"
+  ],
+  "tables": [
+    {
+      "caption": "Table 3",
+      "cells": [
+        ["Criterion", "What the judges assess", "Weight", "Threshold"],
+        ["Importance of the goal", "How much practice or a field would gain if the goal were reached", "0.4", "7"],
+        ["Impact of the answer", "How much of the goal an answer to the first step would settle", "0.4", "7"],
+        ["Fit to the topic", "Whether the question depends on the objects of the topic and keeps its content at the scale of real systems", "0.2", "6"],
+        ["Novelty", "Whether the first step is new, or already answered or posed in the literature", "–", "5"],
+        ["Feasibility", "Whether there is a credible way to make progress on the first step", "–", "5"],
+        ["Precision", "Whether the first step is stated so that an answer can be recognized without ambiguity", "–", "6"]
+      ]
+    }
+  ],
+  "figures": []
+}

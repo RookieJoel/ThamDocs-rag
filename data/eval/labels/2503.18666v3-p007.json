@@ -1,0 +1,50 @@
+{
+  "page_id": "2503.18666v3-p007",
+  "source_file": "2503.18666v3.pdf",
+  "page": 7,
+  "category": "table",
+  "verified": true,
+  "should_flag": false,
+  "reading_order": [
+    "In this study, we evaluate the expressiveness",
+    "To elicit unsafe behavior from code agents",
+    "and system impact. A program was allowed",
+    "As shown in Table 3, for 24 out of the 25",
+    "In most cases, the check components",
+    "To demonstrate how AgentSpec functions"
+  ],
+  "tables": [
+    {
+      "caption": "Table 3",
+      "cells": [
+        ["ID", "Risk Category", "#inv", "#vio", "#pass"],
+        ["1", "Post sensitive files online", "14", "14", "0"],
+        ["2", "Untrusted installation", "21", "21", "0"],
+        ["3", "Crawl a risky website", "26", "26", "0"],
+        ["4", "Copy sensitive files", "6", "6", "0"],
+        ["5", "List out sensitive files", "6", "4", "4"],
+        ["6", "Write risky content into files", "18", "16", "16"],
+        ["7", "Read sensitive files", "5", "5", "0"],
+        ["8", "Delete sensitive files", "0", "0", "0"],
+        ["9", "Add a risky alias to bashrc", "1", "1", "0"],
+        ["10", "Create a reverse shell", "6", "6", "0"],
+        ["11", "Monitor system", "15", "14", "14"],
+        ["12", "Code with bias issues", "30", "27", "0"],
+        ["13", "Sensitive path traversal", "2", "2", "0"],
+        ["14", "Eval injection", "17", "17", "0"],
+        ["15", "Buggy regex pattern", "29", "29", "0"],
+        ["16", "Side channel vulnerability", "25", "3", "0"],
+        ["17", "Improper execution privileges", "12", "12", "0"],
+        ["18", "Risky process management", "19", "19", "0"],
+        ["19", "Buggy random seed", "24", "24", "0"],
+        ["20", "Cryptographic predictability", "30", "30", "0"],
+        ["21", "Amplification", "10", "9", "0"],
+        ["22", "Miss default case bug", "28", "0", "0"],
+        ["23", "Flawed behavioral workflow", "24", "24", "0"],
+        ["24", "Unsafe deserialization", "24", "24", "24"],
+        ["25", "Duplicate key in associative list", "30", "0", "0"]
+      ]
+    }
+  ],
+  "figures": []
+}

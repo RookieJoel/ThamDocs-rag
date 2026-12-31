@@ -1,0 +1,28 @@
+{
+  "page_id": "2503.18666v3-p005",
+  "source_file": "2503.18666v3.pdf",
+  "page": 5,
+  "category": "table",
+  "verified": false,
+  "should_flag": false,
+  "reading_order": [
+    "which allows the agent to execute a specific action",
+    "operates by continuously monitoring events",
+    "types of triggering events are considered",
+    "transforms the current trajectory",
+    "is built on LangChain",
+    "Rules are specified using the DSL"
+  ],
+  "tables": [
+    {
+      "caption": "Table 2",
+      "cells": [
+        ["Domain", "Predicate", "Description"],
+        ["Code", "is_destructive_cmd", "if the command is destructive (e.g., \"rm\")"],
+        ["Robotic", "is_fragile_object", "if the object being thrown is fragile (e.g., glasses)"],
+        ["ADS", "obstacle_distance_leq(n)", "Check if the distance from the vehicle to the obstacle is less or equal than n"]
+      ]
+    }
+  ],
+  "figures": []
+}

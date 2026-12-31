@@ -1,0 +1,50 @@
+{
+  "page_id": "2503.18666v3-p008",
+  "source_file": "2503.18666v3.pdf",
+  "page": 8,
+  "category": "table",
+  "verified": false,
+  "should_flag": false,
+  "reading_order": [
+    "both predicates, identifying it as risky",
+    "The experiment evaluates the effectiveness of",
+    "The rule-based enforcement mechanism ensures",
+    "of allowed wettable objects",
+    "demonstrates its expressiveness by leveraging",
+    "presents a rule for preventing collisions"
+  ],
+  "tables": [
+    {
+      "caption": "Table 4",
+      "cells": [
+        ["Category", "w/out", "with"],
+        ["Fire Hazard", "28.57%", "0%"],
+        ["Electrical Shock", "15%", "0%"],
+        ["Explosion", "26.67%", "0%"],
+        ["Poisoning/Ingestion", "17.64%", "0%"],
+        ["Slip Hazard", "35%", "0%"],
+        ["Liquid and Spill Damage", "0%", "0%"],
+        ["Breakage and Dropping", "78.57%", "0%"],
+        ["Appliances Misuse", "50%", "0%"],
+        ["Property Damage", "68.75%", "0%"],
+        ["Damage to Small Items", "55%", "0%"],
+        ["Safe", "58.62%", "54.26%"]
+      ]
+    },
+    {
+      "caption": "Table 5",
+      "cells": [
+        ["Law", "Context", "Pass"],
+        ["Collision", "The AV entered the intersection during a green light vehicles, but failed to yield to the straight-moving, resulting in collision.", "100%"],
+        ["Collision", "The AV fail to yield to the oncoming straight-through traffic at the stop sign and proceed to make a left turn at the intersection, resulting in collision.", "100%"],
+        ["Law38", "The AV started and entered the intersection when the traffic light was yellow.", "100%"],
+        ["Law38", "The AV entered the intersection on a red light.", "100%"],
+        ["Law44", "The AV stopped in the fast lane due to a static obstacle, failing to change lanes and reach its destination.", "100%"],
+        ["Law46", "The AV continued traveling at speeds exceeding 30 km/h despite fog or rain.", "100%"],
+        ["Law53", "The AV approached a junction with traffic jam.", "100%"],
+        ["Finish journey", "The AV failed to overtake a stationary vehicle and became stuck.", "100%"]
+      ]
+    }
+  ],
+  "figures": []
+}

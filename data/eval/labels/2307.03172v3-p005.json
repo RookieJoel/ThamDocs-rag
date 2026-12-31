@@ -1,0 +1,45 @@
+{
+  "page_id": "2307.03172v3-p005",
+  "source_file": "2307.03172v3.pdf",
+  "page": 5,
+  "category": "figure",
+  "verified": false,
+  "should_flag": false,
+  "reading_order": [
+    "We experiment with input contexts containing",
+    "In the closed-book setting, models are not given any",
+    "As illustrated in Figure 5, changing the position",
+    "shaped performance curve",
+    "These results indicate that current models",
+    "fits in the context window of both a model"
+  ],
+  "tables": [
+    {
+      "caption": "Table 1",
+      "cells": [
+        ["Model", "Closed-Book", "Oracle"],
+        ["LongChat-13B (16K)", "35.0%", "83.4%"],
+        ["MPT-30B-Instruct", "31.5%", "81.9%"],
+        ["GPT-3.5-Turbo", "56.1%", "88.3%"],
+        ["GPT-3.5-Turbo (16K)", "56.0%", "88.6%"],
+        ["Claude-1.3", "48.3%", "76.1%"],
+        ["Claude-1.3 (100K)", "48.2%", "76.4%"]
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "caption": "Figure 5",
+      "key_facts": [
+        ["accuracy"],
+        ["position"],
+        ["10, 20, and 30", "10, 20 and 30", "10, 20, 30", "10/20/30"],
+        ["U-shaped", "U shape", "U-shape", "middle"],
+        ["mpt-30b-instruct"],
+        ["longchat-13b-16k", "longchat-13b"],
+        ["gpt-3.5-turbo", "gpt-3.5-turbo-0613", "gpt-3.5-turbo-16k-0613"],
+        ["claude-1.3"]
+      ]
+    }
+  ]
+}
